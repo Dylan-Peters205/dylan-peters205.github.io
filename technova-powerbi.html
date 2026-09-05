@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="TechNova Power BI project: Power Query cleaning, star-schema modeling, DAX measures, and profitability analysis.">
+<title>TechNova Profitability &amp; Business Intelligence | Dylan Peters</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<nav class="nav"><div class="container nav-inner">
+<a class="brand" href="index.html">Dylan<b>.</b>Peters</a>
+<div class="nav-links"><a href="index.html#projects">Projects</a><a href="index.html#skills">Skills</a><a class="nav-cta" href="Dylan_Peters_Resume_2026.pdf">Resume</a></div>
+</div></nav>
+<header class="case-hero"><div class="container">
+<a class="back" href="index.html#projects">← Back to projects</a>
+<div class="kicker" style="margin-top:24px">Power BI · Power Query · DAX</div>
+<h1>TechNova Profitability &amp; Business Intelligence</h1>
+<p class="case-lead">I cleaned TechNova’s sales and target data in Power BI, built a model that handled the two datasets correctly, and created an executive report to find the products, regions, discounts, and returns hurting profit.</p>
+<div class="case-stats"><div class="case-stat"><strong>~$25M</strong><span>sales analyzed</span></div><div class="case-stat"><strong>16.6%</strong><span>global profit margin</span></div><div class="case-stat"><strong>360</strong><span>missing Ship Mode values fixed</span></div></div>
+</div></header>
+<main class="container case-layout">
+<article class="case-main">
+<section class="story-section"><div class="eyebrow">Business Problem</div><h2>TechNova had strong sales, but management needed to know where profit was being lost.</h2>
+<p>The project started with two files: daily sales transactions and monthly sales targets. Before building any report, I needed to make sure the data was clean and that the two files could work together without creating incorrect totals.</p></section>
+<section class="story-section"><div class="eyebrow">Power Query Cleaning</div><h2>I cleaned the data inside Power BI instead of preparing it in a separate Python workflow.</h2>
+<p>I checked field types, date fields, financial columns, discount percentages, and missing values. The Ship Mode field had <strong>360 blank records</strong>. I kept those sales records and replaced the missing values with <strong>“Not Specified”</strong> so the transactions were not lost.</p>
+<div class="process-grid"><div class="process-step"><span>01</span><h3>Load</h3><p>Imported sales and monthly target files.</p></div><div class="process-step"><span>02</span><h3>Check</h3><p>Reviewed types, dates, nulls, financial fields, and discounts.</p></div><div class="process-step"><span>03</span><h3>Clean</h3><p>Replaced 360 missing Ship Mode values with “Not Specified.”</p></div><div class="process-step"><span>04</span><h3>Model</h3><p>Loaded the cleaned tables into the Power BI model.</p></div></div></section>
+<section class="story-section"><div class="eyebrow">Data Model</div><h2>The main modeling problem was that sales were daily while targets were monthly.</h2>
+<p>A direct relationship between the sales table and the target table would create a many-to-many problem and could repeat target values. I kept the two fact tables separate and connected them through shared <strong>Date</strong> and <strong>Category</strong> tables.</p>
+<p>I also created DAX measures at the correct level. For example, Global Profit Margin was calculated as total profit divided by total sales instead of averaging row-level percentages. I also built Return Rate and Average Discount measures.</p></section>
+<section class="story-section"><div class="eyebrow">Dashboard</div><h2>The report starts with company performance and then lets the user find the exact source of the problem.</h2>
+<p>The report includes sales, profit, margin, and return KPIs; monthly trends; profit comparisons by product; and a region/sub-category heatmap. Region, Category, and Year filters let management narrow the analysis without changing the model.</p></section>
+<section class="story-section"><div class="eyebrow">Findings</div><h2>Machines, Paper, and Tables were the clearest repeat loss leaders.</h2>
+<p>The final analysis showed that these three sub-categories repeatedly produced negative profit while most other sub-categories remained profitable. The same products also showed heavier discounting and higher return behavior.</p>
+<p>The business recommendation was straightforward: tighten discount rules on the repeat loss leaders, investigate why those products are being returned, and review the product-region combinations with the worst margins.</p></section>
+<section><div class="eyebrow">Project Evidence</div><h2>Final Power BI report and relationship model</h2><div class="evidence-grid gallery-grid"><figure class="evidence-card wide"><img src="technova_powerbi_portfolio_composite.png" alt="TechNova Power BI report and relationship model"><figcaption class="evidence-caption"><b>Portfolio view.</b> The final report is shown beside the data model that supports it.</figcaption></figure><figure class="evidence-card"><img src="technova_powerbi_dashboard.png" alt="TechNova final Power BI dashboard"><figcaption class="evidence-caption"><b>Final report.</b> KPIs, filters, trends, profit ranking, and the margin heatmap are used together to find problem areas.</figcaption></figure><figure class="evidence-card"><img src="technova_powerbi_relationships.png" alt="TechNova Power BI relationship model"><figcaption class="evidence-caption"><b>Relationship model.</b> Sales and monthly targets stay separate and are connected through shared Date and Category dimensions.</figcaption></figure></div></section>
+<section class="story-section"><div class="eyebrow">Skills Used</div><h2>What I used in this project</h2><p>Power BI, Power Query, DAX, data cleaning, star-schema modeling, relationship design, KPI creation, filters, profitability analysis, and executive reporting.</p></section>
+<div class="next"><a class="card-link" href="nyc-taxi.html">← Previous project</a><a class="card-link" href="customer-churn.html">Next project →</a></div>
+</article>
+<aside class="sidebar"><div class="side-card"><h3>Tools &amp; Methods</h3><div class="tech-row"><span class="tech">Power BI</span><span class="tech">Power Query</span><span class="tech">DAX</span><span class="tech">Star Schema</span><span class="tech">KPI Design</span></div></div><div class="side-card"><h3>Key Modeling Choice</h3><p>Daily sales and monthly targets were kept as separate fact tables and connected through shared Date and Category dimensions.</p></div><div class="side-card"><h3>Separate Project</h3><p>This Power BI project is separate from the coded Python/Dash TechNova dashboard. The business topic is similar, but the workflow and tools are different.</p></div></aside>
+</main>
+<footer class="footer"><div class="container">Dylan Peters · Analytics Portfolio</div></footer>
+</body></html>

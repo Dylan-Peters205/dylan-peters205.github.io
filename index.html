@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Dylan Peters analytics portfolio — graduate projects in data engineering, machine learning, business intelligence, SQL, and database design.">
+<title>Dylan Peters | Analytics Portfolio</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<nav class="nav"><div class="container nav-inner">
+<a class="brand" href="#top">Dylan<b>.</b>Peters</a>
+<div class="nav-links"><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#about">About</a><a class="nav-cta" href="Dylan_Peters_Resume_2026.pdf">Resume</a></div>
+</div></nav>
+
+<header id="top" class="hero"><div class="container">
+<div class="kicker">Analytics Portfolio</div>
+<h1>Projects built to turn <span>data into decisions.</span></h1>
+<p class="hero-copy">I’m a Master of Business Analytics student at the University of Dayton. These projects show how I use Python, SQL, Power BI, machine learning, and database tools to solve business problems and explain the results clearly.</p>
+<div class="actions">
+<a class="btn primary" href="#projects">Explore projects</a>
+<a class="btn" href="Dylan_Peters_Resume_2026.pdf">Open resume</a>
+<a class="btn" href="https://www.linkedin.com/in/dylan-peters-3b8523368/" target="_blank" rel="noopener">LinkedIn</a>
+</div>
+</div></header>
+
+<section id="projects" class="section"><div class="container">
+<div class="section-head"><div><div class="kicker">Selected Work</div><h2>Analytics Projects</h2></div>
+<p class="section-copy">Each project explains the business problem, the data work, what I built, and what the results meant.</p></div>
+<div class="project-grid">
+
+<article class="project-card" data-accent="cyan">
+  <div class="project-image pipeline-thumb" aria-label="NYC Taxi ETL pipeline preview"><div class="mini-pipe"><span>Raw TLC + Weather</span><b>→</b><span>Python ETL</span><b>→</b><span>MySQL Warehouse</span><b>→</b><span>SQL / DuckDB</span></div></div>
+  <div class="project-body">
+    <div class="meta"><span class="category">Data Engineering</span><span>01</span></div>
+    <h3>NYC Taxi Data Warehouse &amp; Mobility Analytics</h3>
+    <p>Built a monthly ETL pipeline for NYC taxi data. I cleaned and loaded five months of trips into a MySQL warehouse, checked each load, and used SQL and DuckDB for revenue, tipping, and travel analysis.</p>
+    <div class="metric"><strong>18.76M</strong><span>trip records loaded</span></div>
+    <div class="tech-row"><span class="tech">Python</span><span class="tech">SQL</span><span class="tech">MySQL</span><span class="tech">DuckDB</span><span class="tech">ETL</span></div>
+    <a class="card-link" href="nyc-taxi.html">Explore project →</a>
+  </div>
+</article>
+
+<article class="project-card" data-accent="blue">
+  <div class="project-image project-image-dashboard powerbi-thumb"><img src="technova_powerbi_portfolio_composite.png" alt="TechNova Power BI profitability dashboard"></div>
+  <div class="project-body">
+    <div class="meta"><span class="category">Power BI</span><span>02</span></div>
+    <h3>TechNova Profitability &amp; Business Intelligence</h3>
+    <p>Cleaned TechNova sales and target data in Power Query, built a star schema, wrote DAX measures, and created an executive report that found repeat loss leaders and discount and return problems.</p>
+    <div class="metric"><strong>16.6%</strong><span>global profit margin</span></div>
+    <div class="tech-row"><span class="tech">Power BI</span><span class="tech">Power Query</span><span class="tech">DAX</span><span class="tech">Star Schema</span></div>
+    <a class="card-link" href="technova-powerbi.html">Explore Power BI project →</a>
+  </div>
+</article>
+
+<article class="project-card" data-accent="purple">
+  <div class="project-image"><img src="churn_logistic_confusion.png" alt="BAN 614 customer churn Logistic Regression confusion matrix"></div>
+  <div class="project-body">
+    <div class="meta"><span class="category">BAN 614 Final · Machine Learning</span><span>03</span></div>
+    <h3>Customer Churn Prediction &amp; Retention Analytics</h3>
+    <p>Cleaned 6,999 telecom customer records, prepared 22 model features, tuned four classification models with cross-validation, and selected Logistic Regression because it found 80.3% of customers who left.</p>
+    <div class="metric"><strong>80.3%</strong><span>test recall for churn</span></div>
+    <div class="tech-row"><span class="tech">Python</span><span class="tech">scikit-learn</span><span class="tech">GridSearchCV</span><span class="tech">Classification</span></div>
+    <a class="card-link" href="customer-churn.html">Explore BAN 614 final →</a>
+  </div>
+</article>
+
+<article class="project-card" data-accent="coral">
+  <div class="project-image project-image-dashboard"><img src="technova_dash_loss_profile.png" alt="TechNova coded Dash dashboard comparing loss-making and profitable sub-categories"></div>
+  <div class="project-body">
+    <div class="meta"><span class="category">Python Dashboard</span><span>04</span></div>
+    <h3>TechNova Profit Diagnostic Dashboard</h3>
+    <p>Built a Dash app with connected filters and charts so management could find profit leaks, compare regions, track targets, and see how discounts and returns affected profit.</p>
+    <div class="metric"><strong>5</strong><span>management questions built into the dashboard</span></div>
+    <div class="tech-row"><span class="tech">Python</span><span class="tech">Dash</span><span class="tech">Plotly</span><span class="tech">Pandas</span><span class="tech">Callbacks</span></div>
+    <a class="card-link" href="technova.html">Explore coded dashboard →</a>
+  </div>
+</article>
+
+<article class="project-card" data-accent="teal">
+  <div class="project-image"><img src="flyerbite_erd.png" alt="FlyerBite final relational database ERD"></div>
+  <div class="project-body">
+    <div class="meta"><span class="category">SQL &amp; Database Design</span><span>05</span></div>
+    <h3>FlyerBite Relational Database &amp; SQL Analytics</h3>
+    <p>Designed a 3NF food-delivery database with restaurants, menu items, customers, drivers, orders, addresses, and status history, then wrote SQL to answer revenue and operations questions.</p>
+    <div class="metric"><strong>3NF</strong><span>normalized relational design</span></div>
+    <div class="tech-row"><span class="tech">MySQL</span><span class="tech">SQL</span><span class="tech">3NF</span><span class="tech">ERD</span></div>
+    <a class="card-link" href="flyerbite.html">Explore project →</a>
+  </div>
+</article>
+
+<article class="project-card" data-accent="amber">
+  <div class="project-image"><img src="ev_top_counties.png" alt="Washington State EV final analysis output"></div>
+  <div class="project-body">
+    <div class="meta"><span class="category">Data Modeling</span><span>06</span></div>
+    <h3>Washington State EV Data Engineering &amp; Market Analysis</h3>
+    <p>Cleaned 289,564 EV records, built a normalized SQLite database, checked foreign-key integrity, and used SQL and Python to analyze adoption by county, manufacturer, vehicle type, and range.</p>
+    <div class="metric"><strong>289,564</strong><span>EV records modeled</span></div>
+    <div class="tech-row"><span class="tech">Python</span><span class="tech">SQL</span><span class="tech">SQLite</span><span class="tech">Data Cleaning</span></div>
+    <a class="card-link" href="washington-ev.html">Explore project →</a>
+  </div>
+</article>
+
+<article class="project-card in-progress">
+<div class="progress-visual"><div class="progress-ring">AVM</div></div>
+<div class="project-body">
+<div class="meta"><span style="color:var(--amber)">Predictive Modeling</span><span>In Progress</span></div>
+<h3>Automated Property Valuation Model</h3>
+<p>Building a residential property-value model that uses home characteristics, market data, and location information to support more consistent assessment decisions.</p>
+<div class="tech-row"><span class="tech">Python</span><span class="tech">Predictive Analytics</span><span class="tech">Real Estate Analytics</span></div>
+<span class="card-link" style="color:var(--amber)">Case study will be added after the prototype is complete</span>
+</div></article>
+</div>
+</div></section>
+
+<section id="skills" class="section"><div class="container">
+<div class="section-head"><div><div class="kicker">Skills</div><h2>Technical Areas</h2></div>
+<p class="section-copy">My projects cover machine learning, dashboards, data engineering, SQL, and database design.</p></div>
+<div class="skills">
+<div class="skill"><h3>Machine Learning &amp; Analytics</h3><p>Python · Pandas · NumPy · scikit-learn · classification · model evaluation · statistics</p></div>
+<div class="skill"><h3>Business Intelligence</h3><p>Power BI · Power Query · DAX · Plotly · Dash · KPI design · interactive visualization</p></div>
+<div class="skill"><h3>Data Engineering &amp; Databases</h3><p>SQL · MySQL · SQLite · DuckDB · ETL · data warehousing · dimensional modeling · relational database design</p></div>
+</div></div></section>
+
+<section id="about" class="section"><div class="container">
+<div class="section-head"><div><div class="kicker">About</div><h2>Graduate analytics work with real business questions.</h2></div>
+<p class="section-copy">I use this site to show more than a resume bullet: what the problem was, what I did with the data, and what the analysis showed.</p></div>
+<div class="about">
+<div class="about-card"><h3>University of Dayton</h3><p><strong>Master of Business Analytics — Currently Enrolled</strong><br>Expected May 2027 · GPA 3.7<br><br>B.S. Business Administration · Business Management major · Marketing minor · May 2025</p></div>
+<div class="about-card"><h3>Final Project Versions</h3><p>This portfolio uses the final submitted or completed version of each project. When I use a recreated visual, it is based on the verified results from the final work.</p></div>
+</div></div></section>
+
+<section class="section"><div class="container"><div class="cta">
+<div class="kicker">Resume &amp; Contact</div><h2>Want the quick version?</h2>
+<p class="section-copy">My resume summarizes the projects and experience shown here.</p>
+<div class="actions"><a class="btn primary" href="Dylan_Peters_Resume_2026.pdf">Open resume PDF</a><a class="btn" href="mailto:dapeters205@gmail.com">Email</a><a class="btn" href="https://www.linkedin.com/in/dylan-peters-3b8523368/" target="_blank" rel="noopener">LinkedIn</a></div>
+</div></div></section>
+
+<footer class="footer"><div class="container">© 2026 Dylan Peters · Analytics Portfolio · Dayton, Ohio</div></footer>
+</body></html>

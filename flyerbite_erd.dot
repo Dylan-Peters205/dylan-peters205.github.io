@@ -1,0 +1,40 @@
+
+digraph G {
+  graph [bgcolor="#06101e", rankdir=LR, pad="0.25", nodesep="0.35", ranksep="0.75"];
+  node [shape=record, style="rounded,filled", color="#2b4c6d", fillcolor="#0d1b2f",
+        fontcolor="#f7f9fc", fontname="Arial", fontsize=10, penwidth=1.3];
+  edge [color="#39d0ff", fontcolor="#9fb0c4", fontname="Arial", fontsize=8, arrowsize=.7];
+
+  cuisines [label="{cuisine_types|PK cuisine_type_id|cuisine_name}"];
+  restaurants [label="{restaurants|PK restaurant_id|FK cuisine_type_id|restaurant_name|rating}"];
+  locations [label="{restaurant_locations|PK location_id|FK restaurant_id|city / state / zip}"];
+  categories [label="{menu_categories|PK category_id|FK restaurant_id|category_name}"];
+  items [label="{menu_items|PK menu_item_id|FK restaurant_id|FK category_id|price}"];
+  customers [label="{customers|PK customer_id|name / email / phone}"];
+  addresses [label="{customer_addresses|PK address_id|FK customer_id|address / zip}"];
+  drivers [label="{drivers|PK driver_id|vehicle_type|rating|availability}"];
+  orders [label="{orders|PK order_id|FK customer / restaurant / location|FK address / driver|status / total}"];
+  orderitems [label="{order_items|PK order_item_id|FK order_id|FK menu_item_id|quantity / line_total}"];
+  history [label="{order_status_history|PK status_history_id|FK order_id|status / time}"];
+  favr [label="{customer_favorite_restaurants|PK/FK customer_id|PK/FK restaurant_id}"];
+  favi [label="{customer_favorite_menu_items|PK/FK customer_id|PK/FK menu_item_id}"];
+
+  cuisines -> restaurants [label="1 : M"];
+  restaurants -> locations [label="1 : M"];
+  restaurants -> categories [label="1 : M"];
+  restaurants -> items [label="1 : M"];
+  categories -> items [label="1 : M"];
+  customers -> addresses [label="1 : M"];
+  customers -> orders [label="1 : M"];
+  restaurants -> orders [label="1 : M"];
+  locations -> orders [label="1 : M"];
+  addresses -> orders [label="1 : M"];
+  drivers -> orders [label="1 : M"];
+  orders -> orderitems [label="1 : M"];
+  items -> orderitems [label="1 : M"];
+  orders -> history [label="1 : M"];
+  customers -> favr;
+  restaurants -> favr;
+  customers -> favi;
+  items -> favi;
+}

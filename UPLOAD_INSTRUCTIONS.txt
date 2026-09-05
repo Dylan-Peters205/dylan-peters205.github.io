@@ -1,0 +1,11 @@
+GITHUB UPLOAD - V11
+
+Upload ALL files in this folder to the root of your Dylan-Peters205.github.io repository.
+
+The website Resume buttons now point to:
+Dylan_Peters_Resume_2026.pdf
+
+This package includes the updated STAR-style resume PDF with the shortened FlyerBite bullet.
+The Word source is also included as Dylan_Peters_Resume_FINAL.docx.
+
+Because the website filename no longer uses a numbered copy such as (3) or (4), you should not need to rename the resume before uploading this package.
