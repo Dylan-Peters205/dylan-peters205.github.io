@@ -49,13 +49,14 @@
     <div class="kicker" style="margin-top:24px">University of Dayton · Graduate Capstone</div>
     <h1>Washington County Automated Valuation Model</h1>
     <p class="case-lead">Our team built a reproducible Python pipeline to estimate residential property values, test which inputs improved the model, and give assessors a way to explain individual estimates.</p>
+    <p class="avm-note">I wrote the proposal that guided our work, contributed to the Python code, and created the final client presentation.</p>
     <div class="case-stats">
       <div class="case-stat"><strong>5,836</strong><span>verified single-family sales, 2023–2025</span></div>
       <div class="case-stat"><strong>77.31%</strong><span>of 1,168 holdout estimates within 10% of sale price</span></div>
       <div class="case-stat"><strong>5 of 5</strong><span>county project targets met</span></div>
     </div>
     <nav class="avm-jump" aria-label="Case study sections">
-      <a href="#pipeline">Pipeline</a><a href="#variable-tests">Variable tests</a><a href="#model-choice">Model choice</a><a href="#results">Results</a><a href="#assessor-workflow">Assessor workflow</a><a href="#my-role">My role</a><a href="#downloads">Downloads</a>
+      <a href="#pipeline">Pipeline</a><a href="#variable-tests">Variable tests</a><a href="#model-choice">Model choice</a><a href="#results">Results</a><a href="#assessor-workflow">Assessor workflow</a><a href="#downloads">Downloads</a>
     </nav>
   </div>
 </header>
@@ -183,12 +184,6 @@
       <h2>The countywide comparison supported a pilot before rollout</h2>
       <p>We generated estimates for <strong>56,344 of 56,528</strong> eligible properties. On the 56,343 with a comparable county value, estimated market values totaled <strong>$21.24 billion</strong> versus <strong>$19.26 billion</strong> in recorded county assessments, a preliminary difference of <strong>10.28%</strong>. This was a comparison of valuation totals. The magnitude gave the county a reason to confirm field mappings, check changes by price group and test the model with newly verified 2026 sales before applying it to the assessment roll.</p>
       <p>Our recommendation was a controlled pilot in which assessors review every estimate and use the flags to prioritize their time. We gave the county an assessor-facing application and a separate technical handoff with the reproducible pipeline, model coefficients, validation checks, and maintenance instructions.</p>
-    </section>
-
-    <section class="story-section avm-section" id="my-role">
-      <div class="eyebrow">My contribution</div>
-      <h2>I wrote the proposal, contributed code, and built the final client presentation</h2>
-      <p>I wrote the project proposal, which laid out the questions and work plan that guided our team’s code. I contributed to the Python code during development and created the final client presentation. I presented the assessment problem, the verified-sales dataset, and how we tested the model. I structured the deck around the evidence the county could act on: which inputs shaped the estimate, how close the results were to sale prices, and when a property needed more review.</p>
     </section>
 
     <section class="story-section avm-section" id="downloads">
