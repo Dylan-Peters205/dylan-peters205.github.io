@@ -1,22 +1,246 @@
 <!doctype html>
 <html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Washington County Automated Valuation Model | Dylan Peters</title><link rel="stylesheet" href="styles.css"></head>
-<body><nav class="nav"><div class="container nav-inner"><a class="brand" href="index.html">Dylan Peters</a><div class="nav-links"><a href="index.html#projects">Projects</a><a href="resume.html">Resume</a></div></div></nav>
-<main class="section"><div class="container" style="max-width:850px"><h1>Washington County Automated Valuation Model</h1>
-<p class="hero-copy">A University of Dayton capstone for Washington County assessors.</p>
-<h2>The assessment problem</h2>
-<p>Assessors need consistent estimates for single-family homes and a clear way to explain why neighboring homes can have different values. Our team built a model that shows the dollar contribution of individual property features and flags unusual homes for review.</p>
-<h2>How we built and tested the model</h2>
-<p>We used 5,836 verified residential sales from 2023 through 2025. We trained on 4,668 sales and held back 1,168 for evaluation. We selected multiple linear regression because assessors could explain its dollar estimates directly from the model coefficients. After testing, we refit the model on all 5,836 sales to produce the final coefficients.</p>
-<h2>Results on unseen sales</h2>
-<ul><li><strong>77.31%</strong> of estimates were within 10% of the sale price.</li><li><strong>95.46%</strong> were within 20%.</li><li>The model met all five county targets, with a median estimate-to-sale ratio of <strong>1.0027</strong> and a coefficient of dispersion of <strong>7.08%</strong>.</li></ul>
-<p>In the final model, an additional 100 square feet of finished above-ground living area corresponded to about $5,913 in estimated value, holding other modeled characteristics constant. Accuracy was lower for older homes, so the team highlighted those limitations and recommended using review flags to prioritize assessor attention.</p>
-<h2>My contribution</h2>
-<p>I led much of the project writing and assembled the final client presentation with input from the team. I presented the assessment problem, the verified-sales dataset, and how we evaluated the model on unseen sales. I also helped turn the technical results into examples assessors could explain to homeowners.</p>
-<h2>Project downloads</h2>
-<div class="actions">
-<a class="btn primary" href="Washington_County_AVM_Final_Presentation.pptx" download>Download final presentation (PowerPoint)</a>
-<a class="btn" href="Washington_County_AVM_Code.zip" download>Download project notebooks (ZIP)</a>
-</div>
-<p>The archive contains the team’s Jupyter notebooks from sales preparation through the assessor demo. Running them requires access to the project data and supporting artifacts.</p>
-</div></main></body></html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="How our University of Dayton capstone team built an explainable residential valuation model for Washington County assessors, tested it against local sales, and turned the results into an assessor workflow.">
+<title>Washington County Automated Valuation Model | Dylan Peters</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+.avm-jump{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;margin-top:1.6rem}
+.avm-jump a{color:var(--cyan)}
+.avm-section{scroll-margin-top:6rem}
+.avm-section .eyebrow{margin-bottom:.6rem}
+.avm-subsection{margin-top:1.6rem}
+.avm-table{overflow-x:auto;margin:1.15rem 0;border:1px solid var(--line);border-radius:14px;background:rgba(13,27,47,.68)}
+.avm-table table{width:100%;min-width:34rem;border-collapse:collapse}
+.avm-table caption{text-align:left;padding:.85rem 1rem;font-weight:700;color:var(--text)}
+.avm-table th,.avm-table td{padding:.65rem 1rem;text-align:left;border-top:1px solid var(--line)}
+.avm-table thead th{font-size:.82rem;color:var(--muted)}
+.avm-table td{font-variant-numeric:tabular-nums}
+.avm-table tr.avm-choice{background:rgba(61,218,241,.08)}
+.avm-note{font-size:.91rem}
+.avm-highlight,.avm-demo{padding:1.2rem 1.35rem;border:1px solid var(--line);border-radius:15px;background:rgba(13,27,47,.76);margin:1rem 0}
+.avm-highlight{border-left:3px solid var(--cyan)}
+.avm-highlight p,.avm-demo p{margin:.4rem 0 0}
+.avm-workflow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;padding:0;list-style:none}
+.avm-workflow li{border:1px solid var(--line);border-radius:13px;padding:.9rem;background:rgba(13,27,47,.72)}
+.avm-workflow strong{display:block;color:var(--text)}
+.avm-demo-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.15rem 0}
+.avm-demo-controls label{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.35rem;color:var(--text)}
+.avm-demo-controls input{width:100%;accent-color:var(--cyan)}
+.avm-demo-controls [data-avm-value]{color:var(--cyan);font-weight:700}
+.avm-demo-result{display:block;color:var(--cyan);font-size:1.85rem;font-weight:750;letter-spacing:-.03em}
+.avm-downloads{margin-top:1rem}
+@media(max-width:640px){.avm-demo-controls,.avm-workflow{grid-template-columns:1fr}.avm-table th,.avm-table td{padding:.6rem .75rem}.avm-table table{min-width:30rem}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav" aria-label="Portfolio">
+  <div class="container nav-inner">
+    <a class="brand" href="index.html">Dylan<b>.</b>Peters</a>
+    <div class="nav-links"><a href="index.html#projects">Projects</a><a class="nav-cta" href="resume.html">Resume</a></div>
+  </div>
+</nav>
+<header class="case-hero">
+  <div class="container">
+    <a class="back" href="index.html#projects">← Back to projects</a>
+    <div class="kicker" style="margin-top:24px">University of Dayton · Graduate Capstone</div>
+    <h1>Washington County Automated Valuation Model</h1>
+    <p class="case-lead">Our team built a reproducible Python pipeline to estimate residential property values, test which inputs improved the model, and give assessors a way to explain individual estimates.</p>
+    <div class="case-stats">
+      <div class="case-stat"><strong>5,836</strong><span>verified single-family sales, 2023–2025</span></div>
+      <div class="case-stat"><strong>77.31%</strong><span>of 1,168 holdout estimates within 10% of sale price</span></div>
+      <div class="case-stat"><strong>5 of 5</strong><span>county project targets met</span></div>
+    </div>
+    <nav class="avm-jump" aria-label="Case study sections">
+      <a href="#pipeline">Pipeline</a><a href="#variable-tests">Variable tests</a><a href="#model-choice">Model choice</a><a href="#results">Results</a><a href="#assessor-workflow">Assessor workflow</a><a href="#my-role">My role</a><a href="#downloads">Downloads</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="container case-layout">
+  <article class="case-main">
+    <section class="story-section avm-section" id="client-goal">
+      <div class="eyebrow">Client goal</div>
+      <h2>Give assessors a consistent starting point for homes that may never have sold recently</h2>
+      <p>The Washington County assessor’s office needed market value estimates as of January 1, 2026, for single-family homes in classes A1 and A3. Two homes can have similar living area and very different condition, construction grade or location. The assessor needs to know which recorded differences affected the estimate and which records deserve a closer look.</p>
+      <p>Our proposal set three criteria for the work: estimate prices consistently, make each estimate explainable, and measure what could change if the county used the model across its residential inventory.</p>
+    </section>
+
+    <section class="story-section avm-section" id="pipeline">
+      <div class="eyebrow">Code and workflow</div>
+      <h2>We built a ten-notebook pipeline that could be rerun from the county’s original file</h2>
+      <p>The Python workflow carried each stage’s output into the next. The handoff included a runner that executes the notebooks in order in separate Jupyter kernels, so a rebuild starts with the files produced by the pipeline instead of relying on variables left over from an earlier session.</p>
+      <div class="avm-table" tabindex="0" role="region" aria-label="What each pipeline stage does">
+        <table>
+          <thead><tr><th scope="col">Stage</th><th scope="col">What the code does</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Prepare and explore</th><td>Screen sales, compare date windows, check missing data, combine overlapping fields, and test geographic and sale-timing treatments.</td></tr>
+            <tr><th scope="row">Train and validate</th><td>Build a common feature set, compare four models on the same split, and run assessment ratio and error checks overall and by property group.</td></tr>
+            <tr><th scope="row">Reproduce and deploy</th><td>Rebuild predictions from saved model inputs, test missing values and unseen categories, and score eligible county records. Export the Gradio app and its scoring code.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The repeatability check reproduced all <strong>1,168</strong> holdout predictions using property inputs and saved scoring rules. Sale prices and split indicators were excluded from the scoring inputs.</p>
+    </section>
+
+    <section class="story-section avm-section" id="data-decisions">
+      <div class="eyebrow">Data preparation</div>
+      <h2>Use recent sales and make each input mean something to the assessor</h2>
+      <p>We screened 70,737 county property records and retained 29,940 historical sales after limiting the scope to A1 and A3 homes, choosing the most recent recorded sale per parcel, verifying transactions, and removing flagged multi-parcel and vacant-land sales. We compared three sales windows. The 2023–2025 window achieved a median absolute percentage error of <strong>5.42%</strong> in the baseline model, compared with <strong>13.01%</strong> for 2019–2025. Each window used its own test observations. The recent window gave us 5,836 verified sales and better reflected the market near the valuation date.</p>
+      <div class="avm-table" tabindex="0" role="region" aria-label="Data preparation decisions">
+        <table>
+          <thead><tr><th scope="col">Problem in the records</th><th scope="col">How we handled it</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Blank garage area</th><td>Converted it to zero after the county confirmed that a blank meant the home had no garage. For missing acreage, we first checked calculated land area and filled the remaining gaps with the median.</td></tr>
+            <tr><th scope="row">Overlapping measurements</th><td>Separated finished and unfinished basement area and used a yes/no air-conditioning field so the same living space did not enter twice as square footage.</td></tr>
+            <tr><th scope="row">Neighborhoods with few sales</th><td>Gave neighborhoods with at least 10 training sales their own adjustment and pooled smaller ones by tax district. That retained local detail where sales could support it.</td></tr>
+            <tr><th scope="row">Sales at different points in the market</th><td>Tested a separate price adjustment and a sale-date input. Both gave the same predictive performance. We kept months before January 1, 2026, as an input and set it to zero when valuing a home on that date.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="story-section avm-section" id="variable-tests">
+      <div class="eyebrow">Feature testing</div>
+      <h2>We tested whether each input improved predictions and made sense in an assessment</h2>
+      <h3 class="avm-subsection">How much location detail could the data support?</h3>
+      <p>We tested six location treatments, from omitting location entirely to giving every neighborhood its own adjustment. Giving every neighborhood an adjustment produced the lowest mean absolute error, but the <strong>10-sale pooling rule</strong> lowered root mean squared error from <strong>$45,911 to $44,365</strong> and improved R² from <strong>0.8745 to 0.8828</strong>. Because root mean squared error gives more weight to large misses, this was evidence that pooling reduced some of the bigger errors while keeping useful neighborhood detail.</p>
+      <h3 class="avm-subsection">Which property measurements were adding the same information?</h3>
+      <p>Finished area, garage space and air-conditioning area can move together. We checked for multicollinearity, then restructured overlapping measurements to give each coefficient a clearer meaning. In the final evaluation model, <strong>193 of 194</strong> encoded predictors had a variance inflation factor below 5, and none exceeded 10. Those checks helped us see where the data could support separate dollar adjustments and where the coefficients still needed caution.</p>
+      <h3 class="avm-subsection">Would dropping features or unusual sales improve the final model?</h3>
+      <p>Removing fireplaces and extra plumbing fixtures barely changed the errors, and the model with those features had slightly better mean dollar accuracy. We kept them for their practical relevance and documented their limited statistical support. Removing unusual training sales improved dispersion in sensitivity tests, but we kept eligible verified transactions to preserve coverage of the local market.</p>
+    </section>
+
+    <section class="story-section avm-section" id="model-choice">
+      <div class="eyebrow">Model selection</div>
+      <h2>Regression made the results easier to explain to the county</h2>
+      <p>On the same sales and inputs, XGBoost produced the closest estimates overall. Its median error was <strong>4.83%</strong>, compared with <strong>5.18%</strong> for the initial multiple linear regression (MLR). We accepted that <strong>0.35 percentage-point difference</strong> to give the client a model they could inspect and explain. With regression, an assessor can show a homeowner how much living area, a bathroom or a location adjustment contributed, line by line, and check the underlying property record when a number looks wrong.</p>
+      <div class="avm-table" tabindex="0" role="region" aria-label="Model comparison">
+        <table>
+          <caption>Initial comparison on the same training and holdout sales</caption>
+          <thead><tr><th scope="col">Model</th><th scope="col">Median error</th><th scope="col">Mean absolute error</th><th scope="col">COD</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">XGBoost</th><td>4.83%</td><td>$24,474</td><td>6.47%</td></tr>
+            <tr class="avm-choice"><th scope="row">Multiple linear regression</th><td>5.18%</td><td>$26,441</td><td>7.11%</td></tr>
+            <tr><th scope="row">Random forest</th><td>4.83%</td><td>$27,570</td><td>7.17%</td></tr>
+            <tr><th scope="row">Deep neural network</th><td>5.00%</td><td>$26,773</td><td>7.09%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>We then reduced the regression from 226 to 194 encoded predictors, largely by simplifying overlapping property measurements, while R² moved from 0.9094 to 0.9093. We retained features such as fireplaces because they matter in assessment conversations and flagged their uncertain coefficients for careful interpretation.</p>
+    </section>
+
+    <section class="story-section avm-section" id="results">
+      <div class="eyebrow">Validation</div>
+      <h2>The final regression hit all five targets, with clearer gaps at the ends of the market</h2>
+      <p>We fit the evaluation model on 4,668 sales and checked it against 1,168 held-out sales. The median estimate-to-sale ratio was <strong>1.0027</strong>, close to the ideal of 1.00. The coefficient of dispersion (COD) was <strong>7.08%</strong> against a maximum target of 15%. COD measures how much individual estimate-to-sale ratios vary around the median, so a lower value indicates more consistent assessments. The other targets covered price-related differential (1.0054), median absolute percentage error (5.36%), and R² (0.9093).</p>
+      <div class="avm-table" tabindex="0" role="region" aria-label="Comparison with recorded county values">
+        <table>
+          <caption>Share of estimates near the adjusted sale price, on the same 1,168 sales</caption>
+          <thead><tr><th scope="col">Error tolerance</th><th scope="col">Recorded county values</th><th scope="col">Final regression</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Within 5%</th><td>47.95%</td><td>47.60%</td></tr>
+            <tr class="avm-choice"><th scope="row">Within 10%</th><td>74.74%</td><td>77.31%</td></tr>
+            <tr><th scope="row">Within 20%</th><td>93.32%</td><td>95.46%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Accuracy fell at both ends of the price range. About <strong>87%</strong> of homes sold for $400,000–$499,999 were within 10% of the sale price, compared with <strong>67%</strong> at $500,000 and above and <strong>58%</strong> below $200,000. The lowest band had 38 sales. Older homes also tended to have larger errors.</p>
+      <p class="avm-note">We used these holdout sales during model selection and refinement. After evaluation, we refit on all 5,836 verified sales to get the coefficients used in the assessor tool. New sales are needed to validate that refit, and the county’s valuation dates and assessment basis need to be confirmed before drawing conclusions from the county comparison.</p>
+    </section>
+    <section class="story-section avm-section" id="assessor-workflow">
+      <div class="eyebrow">Client communication</div>
+      <h2>Show where the dollars came from, then give the assessor a next action</h2>
+      <p>In the final presentation, we explained coefficients by comparing otherwise similar homes. An additional 100 square feet of finished above-ground living area was associated with <strong>about $5,913</strong> in estimated value. An additional full bathroom was associated with <strong>about $17,031</strong>. These amounts come from the final refitted model and describe patterns in local sales with other model inputs held constant. A homeowner could use the explanation to ask whether their square footage or bathroom count was recorded correctly.</p>
+      <div class="avm-demo" id="value-demo">
+        <h3>Try a simplified value comparison</h3>
+        <p>Start with an illustrative $350,000 home and hold its other modeled features constant. See what the two final coefficients do to the estimate.</p>
+        <div class="avm-demo-controls">
+          <label for="living-area">Added above-ground living area <span data-avm-value="area">100 sq. ft.</span><input id="living-area" type="range" min="0" max="400" step="50" value="100" aria-valuetext="100 square feet"></label>
+          <label for="extra-baths">Added full bathrooms <span data-avm-value="baths">1</span><input id="extra-baths" type="range" min="0" max="3" step="1" value="1"></label>
+        </div>
+        <output for="living-area extra-baths" id="demo-total" class="avm-demo-result" aria-live="polite">$372,944 estimated value</output>
+        <p id="demo-breakdown">$350,000 starting estimate + $5,913 living area + $17,031 bathrooms</p>
+        <p class="avm-note">The example uses rounded model coefficients and a hypothetical starting value. The application builds a full estimate from the property record.</p>
+      </div>
+      <p>We carried that approach into a Residential Valuation Assistant. Assessors could search an existing property or enter a new record, see the estimated value and its dollar breakdown, and compare it with the recorded county value. The application brought three tasks together.</p>
+      <ul class="avm-workflow">
+        <li><strong>Estimate</strong> Enter or retrieve a property record and calculate a value.</li>
+        <li><strong>Explain</strong> Show the dollar adjustments and check the inputs behind them.</li>
+        <li><strong>Review</strong> Compare against county values and sales, then look more closely at unusual records.</li>
+      </ul>
+      <div class="avm-highlight">
+        <strong>Review flags helped find large misses.</strong>
+        <p>The flags surfaced unusual features or categories with few comparable sales. They marked <strong>247 of 1,168 homes</strong> and caught <strong>29 of the 53</strong> estimates that missed by more than 20%. The remaining 24 large misses made standard review important even for homes without a flag.</p>
+      </div>
+    </section>
+
+    <section class="story-section avm-section" id="countywide">
+      <div class="eyebrow">Countywide implications</div>
+      <h2>The countywide comparison supported a pilot before rollout</h2>
+      <p>We generated estimates for <strong>56,344 of 56,528</strong> eligible properties. On the 56,343 with a comparable county value, estimated market values totaled <strong>$21.24 billion</strong> versus <strong>$19.26 billion</strong> in recorded county assessments, a preliminary difference of <strong>10.28%</strong>. This was a comparison of valuation totals. The magnitude gave the county a reason to confirm field mappings, check changes by price group and test the model with newly verified 2026 sales before applying it to the assessment roll.</p>
+      <p>Our recommendation was a controlled pilot in which assessors review every estimate and use the flags to prioritize their time. We gave the county an assessor-facing application and a separate technical handoff with the reproducible pipeline, model coefficients, validation checks, and maintenance instructions.</p>
+    </section>
+
+    <section class="story-section avm-section" id="my-role">
+      <div class="eyebrow">My contribution</div>
+      <h2>I wrote the proposal, contributed code, and built the final client presentation</h2>
+      <p>I wrote the project proposal, which laid out the questions and work plan that guided our team’s code. I contributed to the Python code during development and created the final client presentation. I presented the assessment problem, the verified-sales dataset, and how we tested the model. I structured the deck around the evidence the county could act on: which inputs shaped the estimate, how close the results were to sale prices, and when a property needed more review.</p>
+    </section>
+
+    <section class="story-section avm-section" id="downloads">
+      <h2>Project downloads</h2>
+      <div class="actions avm-downloads">
+        <a class="btn primary" href="Washington_County_AVM_Final_Presentation.pptx" download>Download final presentation (PowerPoint)</a>
+        <a class="btn" href="Washington_County_AVM_Code.zip" download>Download project notebooks (ZIP)</a>
+      </div>
+      <p class="avm-note">The public archive includes ten final notebooks, the pipeline runner, scoring scripts, and the assessor app source from the technical handoff. Running the full workflow requires the county data. The app also needs the model artifacts generated by the pipeline.</p>
+    </section>
+  </article>
+
+  <aside class="sidebar" aria-label="Project details">
+    <div class="side-card">
+      <h3>Project scope</h3>
+      <p>Washington County assessor’s office<br>University of Dayton · BAN 710<br>Fall 2026 graduate team capstone</p>
+    </div>
+    <div class="side-card">
+      <h3>Methods</h3>
+      <div class="tech-row"><span class="tech">Python</span><span class="tech">Multiple linear regression</span><span class="tech">XGBoost</span><span class="tech">Assessment ratio studies</span></div>
+    </div>
+    <div class="side-card">
+      <h3>Project team</h3>
+      <p>Dylan Peters, Nhat Quynh Huynh, Phuong Vy Nguyen and Sagar Shankarnarayan Meleth</p>
+    </div>
+  </aside>
+</main>
+<footer class="footer"><div class="container">© 2026 Dylan Peters · Analytics Portfolio</div></footer>
+<script>
+const areaInput = document.querySelector('#living-area');
+const bathInput = document.querySelector('#extra-baths');
+const areaLabel = document.querySelector('[data-avm-value="area"]');
+const bathLabel = document.querySelector('[data-avm-value="baths"]');
+const totalOutput = document.querySelector('#demo-total');
+const breakdown = document.querySelector('#demo-breakdown');
+const dollars = new Intl.NumberFormat('en-US', {style:'currency', currency:'USD', maximumFractionDigits:0});
+const startingValue = 350000;
+
+function updateComparison() {
+  const area = areaInput.valueAsNumber;
+  const baths = bathInput.valueAsNumber;
+  const areaValue = area * 59.13;
+  const bathValue = baths * 17031.12;
+  areaLabel.textContent = area + ' sq. ft.';
+  areaInput.setAttribute('aria-valuetext', area + ' square feet');
+  bathLabel.textContent = baths;
+  totalOutput.textContent = dollars.format(startingValue + areaValue + bathValue) + ' estimated value';
+  breakdown.textContent = dollars.format(startingValue) + ' starting estimate + ' + dollars.format(areaValue) + ' living area + ' + dollars.format(bathValue) + ' bathrooms';
+}
+
+areaInput.addEventListener('input', updateComparison);
+bathInput.addEventListener('input', updateComparison);
+</script>
+</body>
+</html>
