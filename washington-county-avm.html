@@ -49,7 +49,7 @@
     <div class="kicker" style="margin-top:24px">University of Dayton · Graduate Capstone</div>
     <h1>Washington County Automated Valuation Model</h1>
     <p class="case-lead">Our team built a reproducible Python pipeline to estimate residential property values, test which inputs improved the model, and give assessors a way to explain individual estimates.</p>
-    <p class="avm-note">I wrote the proposal that guided our work, contributed to the Python code, and created the final client presentation.</p>
+    <p class="avm-note">I wrote the project proposal, made substantial contributions to the Python code, and created the final slide deck for Washington County.</p>
     <div class="case-stats">
       <div class="case-stat"><strong>5,836</strong><span>verified single-family sales, 2023–2025</span></div>
       <div class="case-stat"><strong>77.31%</strong><span>of 1,168 holdout estimates within 10% of sale price</span></div>
@@ -154,8 +154,9 @@
     </section>
     <section class="story-section avm-section" id="assessor-workflow">
       <div class="eyebrow">Client communication</div>
-      <h2>Show where the dollars came from, then give the assessor a next action</h2>
-      <p>In the final presentation, we explained coefficients by comparing otherwise similar homes. An additional 100 square feet of finished above-ground living area was associated with <strong>about $5,913</strong> in estimated value. An additional full bathroom was associated with <strong>about $17,031</strong>. These amounts come from the final refitted model and describe patterns in local sales with other model inputs held constant. A homeowner could use the explanation to ask whether their square footage or bathroom count was recorded correctly.</p>
+      <h2>We turned model results into answers assessors could use</h2>
+      <p>I organized the final slide deck around three questions the county needed answered. How close were the estimates to actual sale prices? What drove the estimate for an individual home? Which properties needed another look? We used the share of estimates within 10% of sale price to explain model accuracy, a dollar breakdown to show what drove an individual estimate, and examples of large misses to explain when an assessor should review the property record.</p>
+      <p>To explain the dollar breakdown, we compared otherwise similar homes and changed one feature at a time. An additional 100 square feet of finished above-ground living area was associated with <strong>about $5,913</strong> in estimated value. An additional full bathroom was associated with <strong>about $17,031</strong>. These amounts come from the final refitted model and describe patterns in local sales with other model inputs held constant. A homeowner could use the explanation to ask whether their square footage or bathroom count was recorded correctly.</p>
       <div class="avm-demo" id="value-demo">
         <h3>Try a simplified value comparison</h3>
         <p>Start with an illustrative $350,000 home and hold its other modeled features constant. See what the two final coefficients do to the estimate.</p>
@@ -184,6 +185,7 @@
       <h2>The countywide comparison supported a pilot before rollout</h2>
       <p>We generated estimates for <strong>56,344 of 56,528</strong> eligible properties. On the 56,343 with a comparable county value, estimated market values totaled <strong>$21.24 billion</strong> versus <strong>$19.26 billion</strong> in recorded county assessments, a preliminary difference of <strong>10.28%</strong>. This was a comparison of valuation totals. The magnitude gave the county a reason to confirm field mappings, check changes by price group and test the model with newly verified 2026 sales before applying it to the assessment roll.</p>
       <p>Our recommendation was a controlled pilot in which assessors review every estimate and use the flags to prioritize their time. We gave the county an assessor-facing application and a separate technical handoff with the reproducible pipeline, model coefficients, validation checks, and maintenance instructions.</p>
+      <p>The Washington County client gave the final project high praise.</p>
     </section>
 
     <section class="story-section avm-section" id="downloads">
