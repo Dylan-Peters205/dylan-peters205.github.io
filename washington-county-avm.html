@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Washington County Automated Valuation Model | Dylan Peters</title><link rel="stylesheet" href="styles.css"></head>
+<body><nav class="nav"><div class="container nav-inner"><a class="brand" href="index.html">Dylan Peters</a><div class="nav-links"><a href="index.html#projects">Projects</a><a href="resume.html">Resume</a></div></div></nav>
+<main class="section"><div class="container" style="max-width:850px"><h1>Washington County Automated Valuation Model</h1>
+<p class="hero-copy">A University of Dayton capstone for Washington County assessors.</p>
+<h2>The assessment problem</h2>
+<p>Assessors need consistent estimates for single-family homes and a clear way to explain why neighboring homes can have different values. Our team built a model that shows the dollar contribution of individual property features and flags unusual homes for review.</p>
+<h2>How we built and tested the model</h2>
+<p>We used 5,836 verified residential sales from 2023 through 2025. We trained on 4,668 sales and held back 1,168 for evaluation. We selected multiple linear regression because assessors could explain its dollar estimates directly from the model coefficients. After testing, we refit the model on all 5,836 sales to produce the final coefficients.</p>
+<h2>Results on unseen sales</h2>
+<ul><li><strong>77.31%</strong> of estimates were within 10% of the sale price.</li><li><strong>95.46%</strong> were within 20%.</li><li>The model met all five county targets, with a median estimate-to-sale ratio of <strong>1.0027</strong> and a coefficient of dispersion of <strong>7.08%</strong>.</li></ul>
+<p>In the final model, an additional 100 square feet of finished above-ground living area corresponded to about $5,913 in estimated value, holding other modeled characteristics constant. Accuracy was lower for older homes, so the team highlighted those limitations and recommended using review flags to prioritize assessor attention.</p>
+<h2>My contribution</h2>
+<p>I led much of the project writing and assembled the final client presentation with input from the team. I presented the assessment problem, the verified-sales dataset, and how we evaluated the model on unseen sales. I also helped turn the technical results into examples assessors could explain to homeowners.</p>
+<h2>Project downloads</h2>
+<div class="actions">
+<a class="btn primary" href="Washington_County_AVM_Final_Presentation.pptx" download>Download final presentation (PowerPoint)</a>
+<a class="btn" href="Washington_County_AVM_Code.zip" download>Download project notebooks (ZIP)</a>
+</div>
+<p>The archive contains the team’s Jupyter notebooks from sales preparation through the assessor demo. Running them requires access to the project data and supporting artifacts.</p>
+</div></main></body></html>
