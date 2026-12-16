@@ -228,3 +228,18 @@ img{display:block;max-width:100%}
 .model-table td{color:var(--muted)}
 .model-table tr:last-child td{border-bottom:0}
 .model-table .recommended td{color:#e8f8ff;background:rgba(57,208,255,.07)}
+
+.market-screen-preview{display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at 84% 4%,rgba(61,218,241,.12),transparent 66%),#091b2e}
+.market-screen-preview dl{width:min(100%,360px);margin:0}
+.market-screen-preview dl div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.market-screen-preview dl div:last-child{border-bottom:1px solid var(--line)}
+.market-screen-preview dt{margin:0;color:var(--muted);font-size:.88rem}
+.market-screen-preview dd{margin:0;color:var(--cyan);font-weight:700}
+.market-credit{font-size:.8rem;color:var(--muted)}
+.market-credit a{color:var(--cyan);text-decoration:underline;text-underline-offset:.15em}
+.market-table{margin:1rem 0;width:100%;border-collapse:collapse}
+.market-table caption{text-align:left;padding:0 0 .65rem;color:var(--muted);font-size:.86rem}
+.market-table th,.market-table td{padding:.55rem .65rem;border-bottom:1px solid var(--line);text-align:left}
+.market-table th[scope="col"]{color:var(--muted);font-size:.84rem}
+.market-table td:last-child{font-variant-numeric:tabular-nums}
+.market-table th[scope="row"]{font-weight:600}
