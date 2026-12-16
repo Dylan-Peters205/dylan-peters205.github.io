@@ -5,6 +5,42 @@
 <meta name="description" content="Dylan Peters analytics portfolio — graduate projects in data engineering, machine learning, business intelligence, SQL, and database design.">
 <title>Dylan Peters | Analytics Portfolio</title>
 <link rel="stylesheet" href="styles.css">
+<style>
+.avm-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 20px;
+  background: radial-gradient(ellipse at 78% 12%, rgba(139, 92, 246, .2), transparent 68%), #091b2e;
+}
+.avm-preview-panel {
+  width: min(100%, 360px);
+  padding: 11px 16px;
+  border: 1px solid #476282;
+  border-radius: 13px;
+  background: #0b1a2e;
+}
+.avm-preview-title {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--cyan);
+  font-size: .8rem;
+  letter-spacing: .025em;
+}
+.avm-preview dl { margin: 0; }
+.avm-preview dl > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 2px 0;
+  font-size: .85rem;
+}
+.avm-preview dt { color: var(--muted); }
+.avm-preview dd { margin: 0; font-weight: 700; white-space: nowrap; }
+.avm-preview dl > .avm-preview-total { border-top: 1px solid var(--line); margin-top: 5px; padding-top: 5px; }
+.avm-preview-total dd { color: var(--cyan); font-size: 1rem; }
+</style>
 </head>
 <body>
 <nav class="nav"><div class="container nav-inner">
@@ -27,11 +63,21 @@
 <p class="section-copy">Each project explains the business problem, the data work, what I built, and what the results meant.</p></div>
 <div class="project-grid">
 <article class="project-card">
-<div class="progress-visual"><div class="progress-ring">AVM</div></div>
+<div class="project-image avm-preview">
+  <div class="avm-preview-panel">
+    <strong class="avm-preview-title">Example home valuation</strong>
+    <dl>
+      <div><dt>Starting estimate</dt><dd>$350,000</dd></div>
+      <div><dt>100 additional sq. ft.</dt><dd>+$5,913</dd></div>
+      <div><dt>One additional full bath</dt><dd>+$17,031</dd></div>
+      <div class="avm-preview-total"><dt>Updated estimate</dt><dd>$372,944</dd></div>
+    </dl>
+  </div>
+</div>
 <div class="project-body">
 <div class="meta"><span>Predictive Modeling</span><span>Graduate Capstone</span></div>
 <h3>Washington County Automated Valuation Model</h3>
-<p>Our team built an explainable residential property valuation model for Washington County assessors using 5,836 verified sales. On 1,168 unseen sales, 77.31% of estimates came within 10% of the sale price.</p>
+<p>Built a home valuation model for Washington County using verified sales. It gives assessors a dollar breakdown of what shaped each estimate, so they can explain it to homeowners.</p>
 <div class="tech-row"><span class="tech">Python</span><span class="tech">Multiple Linear Regression</span><span class="tech">Real Estate Analytics</span></div>
 <a class="card-link" href="washington-county-avm.html">View case study and downloads →</a>
 </div></article>
@@ -41,7 +87,7 @@
   <div class="project-body">
     <div class="meta"><span class="category">Data Engineering</span></div>
     <h3>NYC Taxi Data Warehouse &amp; Mobility Analytics</h3>
-    <p>Built a monthly ETL pipeline that cleaned, validated, and loaded 18.76 million NYC taxi trips into MySQL, then used SQL and DuckDB to analyze revenue, tipping, and travel patterns.</p>
+    <p>Built a Python pipeline to clean and load 18.76 million NYC Yellow Taxi trip records from January through May 2026 into MySQL. I used SQL and DuckDB to analyze revenue, tipping, and travel patterns across the five months.</p>
     <div class="tech-row"><span class="tech">Python</span><span class="tech">SQL</span><span class="tech">MySQL</span><span class="tech">DuckDB</span><span class="tech">ETL</span></div>
     <a class="card-link" href="nyc-taxi.html">Explore project →</a>
   </div>
